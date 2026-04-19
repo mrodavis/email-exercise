@@ -1,89 +1,168 @@
 <!DOCTYPE html>
-<html><head>
-<link rel="stylesheet" href="https://s.brightspace.com/lib/fonts/0.6.1/fonts.css">
-</head><body style="font-family: Lato, sans-serif; background:#f4f7fb;"><div style="max-width: 900px; margin: auto; padding: 20px; font-size: 18px; color: #202122; line-height: 1.7;">
-<h1 style="color: #203a43; font-size: 34px;">📧 Professional Email Writing</h1>
-<p>Learn how to write emails that sound clear, confident, and professional.</p>
-<div style="background: #eef3f7; padding: 18px; border-left: 5px solid #3a7bd5; border-radius: 10px;"><strong>🧠 Real-World Scenario:</strong><br><br>Your manager asks you to communicate professionally via email.</div>
-<h2 style="margin-top: 30px;">✍️ Practice: Write an Email</h2>
-<div style="background: #eef3f7; padding: 18px; border-left: 5px solid #203a43; border-radius: 10px;"><strong>Scenario:</strong><br>Friday’s meeting moved from <strong>10AM → 2PM</strong></div>
-<div style="margin-top: 15px;"><label><strong>Subject Line:</strong></label> <input id="subject" type="text" style="width: 100%; padding: 10px; border-radius: 6px; margin-bottom: 15px;"> <label><strong>Email Body:</strong></label> <textarea style="width: 100%; height: 180px; padding: 10px; border-radius: 6px;"></textarea></div>
-<!-- BUTTON -->
-<div style="text-align: center; margin-top: 20px;"><button id="checkBtn" style="padding: 12px 25px; background: #4a8f00; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;"> Analyze My Email </button></div>
-<!-- SCORE -->
-<div id="scoreBox" style="margin-top: 20px; font-size: 20px; font-weight: bold;"></div>
-<!-- FEEDBACK -->
-<div id="feedbackBox" style="margin-top: 15px; padding: 15px; border-radius: 10px; display: none;"></div>
-<!-- LIVE PREVIEW -->
-<h2 style="margin-top: 30px;">📨 Email Preview</h2>
-<div id="preview" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i>Your email preview will appear here...</i></div>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Email Writing Assignment</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #203a43;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #4a8f00;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #preview, #feedback {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .success {
+      background: #e8f5e9;
+    }
+
+    .error {
+      background: #ffebee;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📧 Email Writing Assignment</h1>
+
+<div class="card">
+  <h2>🎯 Objective</h2>
+  <p>Write a clear and professional email communicating an important update.</p>
 </div>
-<p><script>
-document.addEventListener("DOMContentLoaded", function(){
 
-  const subjectInput = document.getElementById("subject");
-  const bodyInput = document.getElementById("body");
-  const preview = document.getElementById("preview");
+<div class="card">
+  <h2>📌 Scenario</h2>
+  <p>Your supervisor has asked you to inform your team that:</p>
+  <p><strong>The Friday meeting has been moved from 10:00 AM to 2:00 PM.</strong></p>
+</div>
 
-  function updatePreview(){
-    preview.innerHTML = `
-      <strong>Subject:</strong> ${subjectInput.value || "(No subject)"}<br><br>
-      ${bodyInput.value.replace(/\n/g, "<br>")}
-    `;
+<div class="card">
+  <h2>✍️ Your Task</h2>
+
+  <label><strong>Subject Line:</strong></label>
+  <input id="subject" type="text" onkeyup="updatePreview()">
+
+  <label><strong>Email Message:</strong></label>
+  <textarea id="body" rows="8" onkeyup="updatePreview()"></textarea>
+
+  <button onclick="checkEmail()">Analyze My Email</button>
+
+  <div id="score"></div>
+  <div id="feedback"></div>
+</div>
+
+<div class="card">
+  <h2>📨 Email Preview</h2>
+  <div id="preview">Start typing to see your email...</div>
+</div>
+
+<div class="card">
+  <h2>📤 Submission Instructions</h2>
+  <ul>
+    <li>Write your email above</li>
+    <li>Review your feedback and make improvements</li>
+    <li>Copy your final email</li>
+    <li>Submit it in Brightspace</li>
+  </ul>
+</div>
+
+<script>
+function updatePreview() {
+  var subject = document.getElementById("subject").value;
+  var body = document.getElementById("body").value;
+
+  document.getElementById("preview").innerHTML =
+    "<strong>Subject:</strong> " + subject + "<br><br>" +
+    body.replace(/\n/g, "<br>");
+}
+
+function checkEmail() {
+  var subject = document.getElementById("subject").value;
+  var body = document.getElementById("body").value;
+
+  var score = 100;
+  var issues = [];
+
+  if (subject.length < 5) {
+    score -= 20;
+    issues.push("Subject line is too short");
   }
 
-  subjectInput.addEventListener("input", updatePreview);
-  bodyInput.addEventListener("input", updatePreview);
+  if (!body.toLowerCase().includes("hello") && !body.toLowerCase().includes("hi")) {
+    score -= 20;
+    issues.push("Missing greeting (Hello/Hi)");
+  }
 
-  document.getElementById("checkBtn").addEventListener("click", function(){
+  if (body.length < 25) {
+    score -= 20;
+    issues.push("Email needs more detail");
+  }
 
-    let subject = subjectInput.value.trim();
-    let body = bodyInput.value.trim();
-    let feedbackBox = document.getElementById("feedbackBox");
-    let scoreBox = document.getElementById("scoreBox");
+  if (!body.toLowerCase().includes("thank") && !body.toLowerCase().includes("regards")) {
+    score -= 20;
+    issues.push("Missing professional closing");
+  }
 
-    let score = 100;
-    let feedback = [];
+  if (!body.includes("2")) {
+    score -= 20;
+    issues.push("Missing the updated meeting time (2 PM)");
+  }
 
-    if(subject.length < 5){
-      score -= 20;
-      feedback.push("Subject line is too short");
-    }
+  document.getElementById("score").innerHTML =
+    "<strong>📊 Score: " + score + "/100</strong>";
 
-    if(!body.toLowerCase().includes("hello") && !body.toLowerCase().includes("hi")){
-      score -= 20;
-      feedback.push("Missing greeting (Hello/Hi)");
-    }
+  var feedbackBox = document.getElementById("feedback");
 
-    if(body.length < 25){
-      score -= 20;
-      feedback.push("Email needs more detail");
-    }
+  if (score >= 80) {
+    feedbackBox.className = "success";
+    feedbackBox.innerHTML = "✅ Strong email! You're ready to submit.";
+  } else {
+    feedbackBox.className = "error";
+    feedbackBox.innerHTML =
+      "❌ Improve your email:<br>• " + issues.join("<br>• ");
+  }
+}
+</script>
 
-    if(!body.toLowerCase().includes("thank") && !body.toLowerCase().includes("regards")){
-      score -= 20;
-      feedback.push("Missing professional closing");
-    }
-
-    if(!body.toLowerCase().includes("2")){
-      score -= 20;
-      feedback.push("You didn’t clearly mention the new meeting time");
-    }
-
-    feedbackBox.style.display = "block";
-
-    if(score >= 80){
-      feedbackBox.style.background = "#e8f5e9";
-      feedbackBox.innerHTML = "✅ Strong email! Minor improvements only.";
-    } else {
-      feedbackBox.style.background = "#ffebee";
-      feedbackBox.innerHTML = "❌ Needs improvement:<br>• " + feedback.join("<br>• ");
-    }
-
-    scoreBox.innerHTML = "📊 Professional Score: " + score + "/100";
-
-  });
-
-});
-</script></p></body></html>
-
+</body>
+</html>
